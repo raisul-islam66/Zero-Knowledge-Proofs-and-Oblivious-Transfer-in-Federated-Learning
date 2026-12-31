@@ -97,19 +97,31 @@ Final-round performance, as recorded in `results/metrics.csv`:
 
 | Metric | FedAvg (no attack) | FedAvg (attack) | FedAvg + ZKP | FedAvg + ZKP + OT |
 |---|---|---|---|---|
-| Accuracy | | | | |
-| Precision (macro) | | | | |
-| Recall (macro) | | | | |
-| F1-score (macro) | | | | |
-| Precision (weighted) | | | | |
-| Recall (weighted) | | | | |
-| F1-score (weighted) | | | | |
-| Proof generation (s/client) | N/A | N/A | | |
-| Proof verification (s/client) | N/A | N/A | | |
-| Proof size (KB) | N/A | N/A | | |
-| OT latency (ms) | N/A | N/A | N/A | |
-| OT transfer (bytes) | N/A | N/A | N/A | |
-| Malicious update rejection rate | N/A | 0 | | |
+| Accuracy | 0.9451 | 0.8530 | 0.9456 | 0.9397 |
+| Precision (macro) | 0.7476 | 0.5997 | 0.7458 | 0.7145 |
+| Recall (macro) | 0.6000 | 0.2724 | 0.6052 | 0.6048 |
+| F1-score (macro) | 0.6490 | 0.3028 | 0.6534 | 0.6383 |
+| Precision (weighted) | 0.9375 | 0.8376 | 0.9378 | 0.9311 |
+| Recall (weighted) | 0.9451 | 0.8530 | 0.9456 | 0.9397 |
+| F1-score (weighted) | 0.9373 | 0.8035 | 0.9381 | 0.9324 |
+| Proof generation (s/client) | N/A | N/A | 2.178 | 2.179 |
+| Proof verification (s/client) | N/A | N/A | 4.889 | 4.887 |
+| Proof size (KB) | N/A | N/A | 418.2 | 418.2 |
+| Secure aggregation (s/round) | N/A | N/A | 1.166 | 1.163 |
+| OT latency (ms) | N/A | N/A | N/A | 27.37 |
+| OT transfer (bytes) | N/A | N/A | N/A | 872 |
+| Malicious update rejection rate | N/A | 0 | 1.0 | 1.0 |
+| False rejection rate | N/A | N/A | 0.0 | 0.0 |
+
+### Analysis
+
+- **Effect of the attack:** one poisoned client reduces accuracy from 0.9451 to 0.8530 and macro F1-score from 0.6490 to 0.3028.
+- **Effect of ZKP:** every malicious update was rejected and no honest update was. Performance matches the no-attack baseline (accuracy 0.9456, macro F1 0.6534). The excluded client holds only 630 of the 20,000 training beats.
+- **Effect of OT-based class weights:** accuracy (0.9397) and macro F1-score (0.6383) are slightly lower than with ZKP alone, so the chosen weight profiles did not improve classification in this run.
+- **Class imbalance:** macro F1-score is far below accuracy, which shows that the minority classes are harder to detect than normal beats.
+- **Overhead:** proofs are the main cost, at about 7.1 s of generation and verification per client per round. OT takes about 27 ms.
+
+These results come from a single run (seed 42), so small differences should not be treated as significant.
 
 ### Performance Curves
 
