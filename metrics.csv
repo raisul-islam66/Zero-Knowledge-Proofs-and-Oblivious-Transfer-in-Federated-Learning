@@ -1,0 +1,5 @@
+method,accuracy,precision_macro,precision_weighted,recall_macro,recall_weighted,f1_macro,f1_weighted,local_val_acc,prove_s_per_client,verify_s_per_client,proof_KB,secagg_s_per_round,ot_ms,ot_bytes,attack_rejection_rate,false_rejection_rate
+Plain FedAvg (no attack),0.9451,0.7476,0.9375,0.6,0.9451,0.649,0.9373,0.941,-,-,-,-,-,-,-,-
+Plain FedAvg,0.853,0.5997,0.8376,0.2724,0.853,0.3028,0.8035,0.9356,-,-,-,-,-,-,0.0,-
+FedAvg + ZKP,0.9456,0.7458,0.9378,0.6052,0.9456,0.6534,0.9381,0.95,2.178,4.889,418.2,1.166,-,-,1.0,0.0
+FedAvg + ZKP + OT,0.9397,0.7145,0.9311,0.6048,0.9397,0.6383,0.9324,0.9418,2.179,4.887,418.2,1.163,27.37,872,1.0,0.0
